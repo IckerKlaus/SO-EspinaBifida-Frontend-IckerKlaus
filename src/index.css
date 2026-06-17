@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/* ─── AEBNL Design System ─── */
+
+@theme {
+  --color-aebnl-primary: #003c64;
+  --color-aebnl-primary-2: #294777;
+  --color-aebnl-primary-light: #0a5a8a;
+  --color-aebnl-accent: #9cd6f6;
+  --color-aebnl-accent-soft: #d4effc;
+  --color-aebnl-gold: #f3ad1a;
+  --color-aebnl-gold-hover: #e09a08;
+  --color-aebnl-bg: #f3f7fb;
+  --color-aebnl-card: #ffffff;
+  --color-aebnl-text: #003c64;
+  --color-aebnl-text-muted: rgba(0, 60, 100, 0.65);
+  --color-aebnl-success: #22c55e;
+  --color-aebnl-success-bg: #dcfce7;
+  --color-aebnl-warning: #f59e0b;
+  --color-aebnl-warning-bg: #fef3c7;
+  --color-aebnl-danger: #ef4444;
+  --color-aebnl-danger-bg: #fee2e2;
+  --color-aebnl-border: rgba(0, 60, 100, 0.18);
+  --color-aebnl-border-strong: rgba(0, 60, 100, 0.35);
+}
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--color-aebnl-text);
+  background: var(--color-aebnl-bg);
+  width: 100%;
+  max-width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/*
+ * El dashboard y el login usan layout a altura fija; rutas largas (p. ej. pre-registro)
+ * activan esta clase en <html> para permitir scroll vertical del documento.
+ */
+html.doc-scroll-y,
+html.doc-scroll-y body {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ─── Reusable component classes ─── */
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-[30px] border-none
+         bg-aebnl-primary text-white font-extrabold text-[15px] cursor-pointer
+         transition-all duration-200 ease-in-out;
+  font-family: inherit;
+}
+.btn-primary:hover {
+  @apply bg-aebnl-primary-light;
+}
+
+.btn-outline {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+         border border-aebnl-border bg-white text-aebnl-primary
+         text-xs font-semibold cursor-pointer transition-all duration-200;
+  font-family: inherit;
+}
+.btn-outline:hover {
+  @apply border-aebnl-border-strong;
+}
+
+.btn-danger-outline {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+         border-2 border-aebnl-danger bg-white text-aebnl-danger
+         text-xs font-semibold cursor-pointer transition-all duration-200;
+  font-family: inherit;
+}
+.btn-danger-outline:hover {
+  @apply bg-aebnl-danger-bg;
+}
+
+.btn-danger {
+  @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-[30px] border-none
+         bg-aebnl-danger text-white font-extrabold text-[15px] cursor-pointer
+         transition-all duration-200 ease-in-out;
+  font-family: inherit;
+}
+.btn-danger:hover {
+  @apply opacity-90;
+}
+
+.btn-danger-compact {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg border-none
+         bg-aebnl-danger text-white text-xs font-semibold cursor-pointer
+         transition-all duration-200 hover:opacity-90;
+  font-family: inherit;
+}
+
+.btn-filter {
+  @apply px-[18px] py-2.5 rounded-[30px] border-2 border-aebnl-border
+         bg-white text-aebnl-text-muted font-bold text-sm cursor-pointer
+         transition-all duration-150;
+  font-family: inherit;
+}
+.btn-filter.active {
+  @apply border-aebnl-primary bg-aebnl-primary text-white;
+}
+
+/* Cards */
+.card {
+  @apply bg-white rounded-[20px] border-2 border-aebnl-border
+         border-l-[5px] border-l-aebnl-primary overflow-hidden;
+  box-shadow: none;
+}
+
+.card-header {
+  @apply px-6 py-[18px] flex items-center justify-between
+         border-b border-aebnl-border;
+}
+
+.card-title {
+  @apply text-base font-bold text-aebnl-primary;
+}
+
+.card-link {
+  @apply text-[13px] text-aebnl-primary-light font-semibold
+         cursor-pointer no-underline;
+}
+
+/* Stat cards */
+.stat-card {
+  @apply bg-white rounded-[20px] p-[22px_24px]
+         border-2 border-aebnl-border transition-all duration-200;
+  box-shadow: none;
+}
+
+/* Tables */
+.table-header {
+  @apply px-5 py-3 text-left text-[11px] font-bold text-aebnl-text-muted
+         uppercase tracking-[0.05em] bg-aebnl-bg;
+}
+
+.table-cell {
+  @apply px-5 py-3.5 border-b border-aebnl-border text-sm;
+}
+
+/* Badges */
+.badge {
+  @apply inline-block px-3 py-1 rounded-[20px] text-xs font-bold;
+}
+.badge-activa {
+  @apply bg-aebnl-success-bg text-[#166534];
+}
+.badge-por-vencer {
+  @apply bg-aebnl-warning-bg text-[#92400e];
+}
+.badge-inactiva {
+  @apply bg-aebnl-danger-bg text-[#991b1b];
+}
+.badge-confirmada {
+  @apply bg-aebnl-success-bg text-[#166534];
+}
+.badge-pendiente {
+  @apply bg-aebnl-warning-bg text-[#92400e];
+}
+.badge-cancelada {
+  @apply bg-aebnl-danger-bg text-[#991b1b];
+}
+.badge-info {
+  @apply bg-aebnl-accent-soft text-aebnl-primary;
+}
+.badge-alerta {
+  @apply bg-aebnl-warning-bg text-[#92400e];
+}
+.badge-critico {
+  @apply bg-aebnl-danger-bg text-[#991b1b];
+}
+
+/* Tag (smaller, for categories) */
+.tag {
+  @apply text-xs font-semibold px-2.5 py-1 rounded-[10px]
+         bg-aebnl-accent-soft text-aebnl-primary;
+}
+
+/* Search bar */
+.search-bar {
+  @apply py-3.5 pl-11 pr-4 rounded-[20px] border-2 border-aebnl-border
+         text-[15px] w-[280px] outline-none bg-aebnl-bg;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+.search-bar:focus {
+  @apply border-aebnl-primary-light;
+}
+
+/* Input */
+.input {
+  @apply w-full py-4 px-5 rounded-[20px] border-2 border-aebnl-border
+         text-base outline-none text-aebnl-primary bg-white
+         transition-[border-color] duration-200;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+.input:focus {
+  @apply border-aebnl-primary-light;
+}
+
+/* Modal overlay */
+.modal-overlay {
+  @apply fixed inset-0 z-[1000] flex items-center justify-center;
+  background: rgba(0, 60, 100, 0.5);
+}
+
+/* Asistente flotante: por encima de modales para consultas durante formularios */
+.floating-chat-root {
+  @apply pointer-events-none fixed bottom-6 right-6 z-[1100] flex flex-col items-end gap-3;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-aebnl-border);
+  border-radius: 3px;
+}
